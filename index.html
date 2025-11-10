@@ -413,7 +413,9 @@
                 const domainResponse = await fetchWithTimeout(`${API_BASE_URL}/domains`);
                 if (!domainResponse.ok) throw new Error('Failed to get domain');
                 const domains = await domainResponse.json();
-                const domain = domains['hydra:member'][0].domain; // Get first domain
+                const availableDomains = domains['hydra:member'];
+                const randomDomain = availableDomains[Math.floor(Math.random() * availableDomains.length)];
+                const domain = randomDomain.domain;
 
                 // 2. Create random address and password
                 const address = `artempmail${randomString(6)}@${domain}`;
